@@ -1,0 +1,60 @@
+<app-header></app-header>
+<div class="assign-page">
+  <h2>Invitation Assignment</h2>
+  <button class="assign-all-btn" (click)="assignToAll()">Assign to All</button>
+
+  <table class="assign-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Category</th>
+        <th>Function</th>
+        <th>Workplace</th>
+        <th *ngFor="let type of invitationTypes">{{ type.name }}</th>
+        <th>Is Assigned</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.first_name }}</td>
+        <td>{{ user.last_name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ getCategoryName(user.category_id) }}</td>
+        <td>{{ user.function }}</td>
+        <td>{{ user.workplace }}</td>
+        <td *ngFor="let type of invitationTypes">{{ user[type.id] || 0 }}</td>
+        <td>{{ isFullyAssigned(user) ? 'Assigned' : 'Unassigned' }}</td>
+        <td>
+          <button class="btn assign" (click)="assignToUser(user)">Assign</button>
+          <button class="btn view" (click)="viewUserInvitations(user)">View</button>
+          <button class="btn unassign" (click)="unassignUser(user)">Unassign</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div *ngIf="showModal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>Assigned Invitations for {{ selectedUser?.first_name }}</h3>
+    <table class="modal-table">
+      <thead>
+        <tr><th>Invitation ID</th><th>Type</th><th>URL</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of userInvitations">
+          <td>{{ i.invitation_id }}</td>
+          <td>{{ i.invitation_type_name }}</td>
+          <td><a [href]="i.url" target="_blank">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <button class="btn close" (click)="closeModal()">Close</button>
+  </div>
+</div>

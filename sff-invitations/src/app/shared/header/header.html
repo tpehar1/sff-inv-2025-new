@@ -1,0 +1,134 @@
+<style>
+  html, body, app-root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
+  input, select {
+    width: 100%;
+    min-width: 100px;
+    border: none;
+    background: transparent;
+    border-bottom: 1px solid #ccc;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .filter-button {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .filter-button:hover {
+    background-color: #e0e0e0;
+  }
+  .tab-button {
+    padding: 6px 16px;
+    border: 1px solid #ccc;
+    border-top: none;
+    background-color: #f3f3f3;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+  }
+  .tab-button.active-tab {
+    background-color: white;
+    border-bottom: 1px solid white;
+  }
+  .fixed-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #ccc;
+    padding: 4px;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    z-index: 10;
+  }
+  .excel-scroll {
+    height: calc(100vh - 260px);
+    overflow-y: auto;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0;
+  }
+  table {
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+  }
+  td, th {
+    white-space: nowrap;
+    padding: 2px 6px;
+    font-size: 13px;
+    line-height: 1.1;
+    height: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 100px;
+    max-width: none;
+    border: 1px solid #ccc;
+  }
+  thead {
+    position: sticky;
+    top: 0;
+    background-color: #f3f3f3;
+    z-index: 1;
+  }
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-link.active {
+    border-color: white;
+  }
+  .invalid {
+    border-bottom: 2px solid red;
+  }
+  .error {
+    color: red;
+    font-size: 11px;
+  }
+</style>
+
+
+<header style="display: flex; align-items: center; justify-content: space-between; background-color: #20232a; color: white; padding: 1rem; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <img src="assets/logo.png" alt="Logo" style="height: 40px;" />
+    <div>
+      <div style="font-size: 1.2rem; font-weight: bold;">Sarajevo Film Festival</div>
+      <nav style="display: flex; gap: 1rem; margin-top: 0.25rem;">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Table</a>
+        <a *ngIf="userRole === 'admin'" routerLink="/settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Settings</a>
+        <a routerLink="/categories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Categories</a>
+        <a *ngIf="userRole === 'admin'" routerLink="/invitation-types" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Invitation Types</a>
+        <a *ngIf="userRole === 'admin'" routerLink="/assign" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Assign</a>
+        <a *ngIf="userRole === 'admin'" routerLink="/import-export" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Import/Export</a>
+      </nav>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <span>Welcome, {{ firstName || '...' }}</span>
+    <button (click)="logout()" style="padding: 0.3rem 0.8rem; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer;">Logout</button>
+  </div>
+</header>
+
+

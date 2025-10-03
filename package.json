@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@angular/fire": "^20.0.1",
+    "@angular/ssr": "^20.0.5",
+    "firebase": "^11.10.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.0.5"
+  }
+}

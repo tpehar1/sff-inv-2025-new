@@ -1,0 +1,45 @@
+<app-header></app-header>
+
+<!-- Centered Page Container -->
+<div style="display: flex; flex-direction: column; align-items: center; padding: 2rem; gap: 2rem;">
+
+  <!-- Add Test User + Download -->
+  <div style="display: flex; gap: 1rem;">
+    <button class="filter-button" (click)="addTestUser()">➕ Add Test User</button>
+    <button class="filter-button" (click)="downloadTemplate()">⬇ Download Template</button>
+  </div>
+
+  <!-- IMPORT SECTION -->
+  <div style="width: 100%; max-width: 600px; background: #fff; padding: 2rem; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">Import Users</h2>
+
+    <div style="display: flex; justify-content: center; margin-top: 1rem;">
+      <button class="filter-button" (click)="triggerFileInput()" style="background-color: #e74c3c; color: white;">
+        Import 
+      </button>
+      <input
+        type="file"
+        id="fileInput"
+        accept=".csv"
+        (change)="onFileSelected($event)"
+        style="display: none"
+      />
+    </div>
+  </div>
+
+  <!-- EXPORT SECTION -->
+  <div style="width: 100%; max-width: 600px; background: #fff; padding: 2rem; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">Export Users</h2>
+
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+      <select (change)="onOptionChange($event)" class="filter-button">
+        <option *ngFor="let option of dropdownOptions" [value]="option">{{ option }}</option>
+      </select>
+
+      <button class="filter-button" (click)="onActionClick()" style="background-color: #2ecc71; color: white;">
+       Export
+      </button>
+    </div>
+  </div>
+
+</div>

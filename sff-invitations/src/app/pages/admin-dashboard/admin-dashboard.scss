@@ -1,0 +1,115 @@
+ *{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  html, body, app-root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
+  input, select {
+    width: 100%;
+    min-width: 100px;
+    border: none;
+    background: transparent;
+    border-bottom: 1px solid #ccc;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .filter-button {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-left: 15px;
+  }
+  .filter-button:hover {
+    background-color: #e0e0e0;
+  }
+
+  .filter-button.active {
+  border: 2px solid #007bff;
+  font-weight: bold;
+  background-color: #eef6ff;
+}
+  .tab-button {
+    padding: 6px 16px;
+    border: 1px solid #ccc;
+    border-top: none;
+    background-color: #f3f3f3;
+    font-weight: bold;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+  }
+  .tab-button.active-tab {
+    background-color: white;
+    border-left: 2px solid rgb(255, 0, 0);
+    border-right: 2px solid rgb(255, 0, 0);
+    border-top: 2px solid rgb(255, 0, 0);
+  }
+  .fixed-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #ccc;
+    padding: 4px;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    z-index: 10;
+  }
+  .excel-scroll {
+    height: calc(100vh - 260px);
+    overflow-y: auto;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0;
+  }
+  table {
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+    width: max-content;
+    min-width: 100%;
+    table-layout: auto;
+  }
+thead {
+  position: sticky;
+  top: 0;
+  background-color: #f3f3f3;
+  z-index: 2;
+}
+
+td, th {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+}
+  .nav-link {
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-link.active {
+    border-color: white;
+  }
+  .invalid {
+    border-bottom: 2px solid red;
+  }
+  .error {
+    color: red;
+    font-size: 11px;
+  }

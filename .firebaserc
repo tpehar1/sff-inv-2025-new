@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "sff-invitations",
+    "sff-invitations": "sff-invitations"
+  },
+  "targets": {},
+  "etags": {}
+}

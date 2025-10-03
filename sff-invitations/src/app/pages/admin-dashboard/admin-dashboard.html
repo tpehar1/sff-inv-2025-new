@@ -1,0 +1,139 @@
+<app-header></app-header>
+
+<!-- 🔘 Filter Buttons -->
+<div style="margin: 1rem 0; display: flex; gap: 0.5rem;">
+  <button
+    class="filter-button"
+    [ngClass]="{ active: selectedFilter === 'all' }"
+    (click)="setFilter('all')"
+  >All</button>
+
+  <button
+    class="filter-button"
+    [ngClass]="{ active: selectedFilter === 'invited' }"
+    (click)="setFilter('invited')"
+  >Invited</button>
+
+  <button
+    class="filter-button"
+    [ngClass]="{ active: selectedFilter === 'not_invited' }"
+    (click)="setFilter('not_invited')"
+  >Not Invited</button>
+
+  <button
+    class="filter-button"
+    [ngClass]="{ active: selectedFilter === 'rsvp_yes' }"
+    (click)="setFilter('rsvp_yes')"
+  >RSVP YES</button>
+
+  <button
+    class="filter-button"
+    [ngClass]="{ active: selectedFilter === 'rsvp_no' }"
+    (click)="setFilter('rsvp_no')"
+  >RSVP NO</button>
+</div>
+
+<!-- ➕ Add New User Row -->
+<div style="margin-bottom: 1rem; display: flex; flex-direction: row;">
+  <button
+  class="btn btn-delete filter-button"
+  (click)="deleteSelectedUsers()"
+  [disabled]="selectedUserIds.size === 0"
+  style=" margin-right: 10px; margin-left: 10px;"
+>
+  🗑 Delete Selected
+</button>
+<input [(ngModel)]="newUserId" placeholder="Custom User ID (optional)"
+       style="margin-right: 0.5rem; margin-right: 0.5rem; padding: 6px; border: 1px solid #ccc; border-radius: 4px; max-width: 300px;" />
+<button class="filter-button" (click)="addEmptyUser()">➕ Add Row (New User)</button>
+
+  
+</div>
+
+
+
+<!-- 📋 Scrollable Excel-Like Editable User Table -->
+<div class="excel-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: center;">
+          <input type="checkbox" (change)="toggleSelectAll($event)" />
+          
+        </th>
+        <th>#</th>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Workplace</th>
+        <th>Function</th>
+        <th>Invited</th>
+        <th>Category</th>
+        <th>RSVP Submitted</th>
+        <th>RSVP Attendance</th>
+        <th>RSVP Plus One</th>
+        <th *ngFor="let invType of invitationTypes">{{ invType.name }}</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr *ngFor="let user of filteredUsers; let i = index">
+        <td style="text-align: center;">
+  <input
+    type="checkbox"
+    [checked]="selectedUserIds.has(user.id)"
+    (change)="toggleUserSelection(user.id, getCheckboxChecked($event))" />
+</td>
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.id }}</td>
+        <td>
+  <input [(ngModel)]="user.first_name" required #firstName="ngModel" [ngClass]="{ 'invalid': firstName.invalid && firstName.touched }" (change)="firstName.valid && updateUserField(user, 'first_name', user.first_name)" />
+  <div *ngIf="firstName.invalid && firstName.touched" class="error">Required</div>
+</td>
+        <td>
+  <input [(ngModel)]="user.last_name" required #lastName="ngModel" [ngClass]="{ 'invalid': lastName.invalid && lastName.touched }" (change)="lastName.valid && updateUserField(user, 'last_name', user.last_name)" />
+  <div *ngIf="lastName.invalid && lastName.touched" class="error">Required</div>
+</td>
+        <td>
+  <input [(ngModel)]="user.email" required email #email="ngModel" [ngClass]="{ 'invalid': email.invalid && email.touched }" (change)="email.valid && updateUserField(user, 'email', user.email)" />
+  <div *ngIf="email.invalid && email.touched" class="error">Valid email required</div>
+</td>
+        <td><input [(ngModel)]="user.workplace" (change)="updateUserField(user, 'workplace', user.workplace)" /></td>
+        <td><input [(ngModel)]="user.function" (change)="updateUserField(user, 'function', user.function)" /></td>
+        <td><input type="checkbox" [(ngModel)]="user.invited" (change)="updateUserField(user, 'invited', user.invited)" /></td>
+        <td [style.backgroundColor]="getCategoryColor(user.category_id)">
+  <select
+  [(ngModel)]="user.category_id"
+  (change)="updateUserField(user, 'category_id', user.category_id)"
+  style="width: 100%; border: none;"
+>
+  <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+</select>
+</td>
+        <td><input type="checkbox" [(ngModel)]="user.RSVP_submitted" (change)="updateUserField(user, 'RSVP_submitted', user.RSVP_submitted)" /></td>
+        <td><input type="checkbox" [(ngModel)]="user.RSVP_attendance" (change)="updateUserField(user, 'RSVP_attendance', user.RSVP_attendance)" /></td>
+        <td><input type="checkbox" [(ngModel)]="user.RSVP_plusone" (change)="updateUserField(user, 'RSVP_plusone', user.RSVP_plusone)" /></td>
+        <td *ngFor="let invType of invitationTypes">
+          <input type="number" min="0" [(ngModel)]="user[invType.id]" (change)="updateUserField(user, invType.id, user[invType.id])" />
+        </td>
+        <td><button (click)="deleteUser(user.id)">🗑</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 🗂️ Fixed Category Tabs at Bottom -->
+<div class="fixed-tabs">
+  <button class="tab-button" (click)="setCategoryTab('all')" [class.active-tab]="activeCategoryTab === 'all'">All</button>
+  <button
+  *ngFor="let cat of categories"
+  [style.backgroundColor]="cat.color"
+  style="white-space: nowrap;"
+  (click)="setCategoryTab(cat.id)"
+  [class.active-tab]="activeCategoryTab === cat.id"
+  class="tab-button">
+  {{ cat.name }}
+</button>
+</div>

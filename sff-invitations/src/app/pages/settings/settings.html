@@ -1,0 +1,214 @@
+<app-header></app-header>
+
+<style>
+    *{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+</style>
+
+<div class="page-container">
+
+<div style="padding: 2rem; max-width: 600px; margin: 0 auto;">
+  <h1 style="margin-bottom: 1.5rem;">Settings</h1>
+
+  <!-- Upload Block -->
+  <div style="
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    ">
+    <label style="font-weight: bold;">Upload Logo for User app:</label>
+    <input type="file" (change)="onFileSelected($event)" style="padding: 6px;" />
+    <label style="font-weight: bold;">Upload ticket image for User app:</label>
+    <input type="file" (change)="onFileSelectedTicket($event)" style="padding: 6px;" />
+  </div>
+
+  <!-- Logo Preview -->
+  <div *ngIf="logoUrl" style="text-align: center;">
+    <p style="margin-bottom: 0.5rem; font-weight: bold;">Current Logo:</p>
+    <img [src]="logoUrl" alt="Uploaded Logo" style="height: 80px; border: 1px solid #ddd; border-radius: 4px; padding: 4px;" />
+    <p style="margin-bottom: 0.5rem; font-weight: bold;">Current Ticket image:</p>
+    <img [src]="ticketUrl" alt="Uploaded Ticket" style="height: 80px; border: 1px solid #ddd; border-radius: 4px; padding: 4px;" />
+  </div>
+</div>
+
+<h3 style="margin-top: 3rem; margin-bottom: 1rem; text-align: center; font-size: 1.3rem;">
+  Sponsor Types
+</h3>
+
+<div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem;">
+  <input
+    [(ngModel)]="newSponsorTypeName"
+    placeholder="New sponsor type name"
+    style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 240px;" />
+
+  <button class="btn" (click)="addNewSponsorType()">Add Type</button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 1rem; justify-content: center; margin-top: 1rem;">
+  <select [(ngModel)]="selectedSponsorTypeIdToDelete" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 240px;">
+    <option value="">-- Select Sponsor Type to Delete --</option>
+    <option *ngFor="let type of sponsorTypes" [value]="type.id">{{ type.name }}</option>
+  </select>
+
+  <button class="btn btn-delete" (click)="deleteSponsorType(selectedSponsorTypeIdToDelete)" [disabled]="!selectedSponsorTypeIdToDelete">
+    Delete Type
+  </button>
+</div>
+
+<h3 style="margin-top: 3rem; margin-bottom: 1rem; text-align: center; font-size: 1.3rem;">
+  Sponsor Types Order
+</h3>
+
+<table style="border-collapse: collapse; margin: 1rem auto; width: 100%; max-width: 600px;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #ccc; padding: 6px;">Type</th>
+      <th style="border: 1px solid #ccc; padding: 6px;">Order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let type of sponsorTypes">
+      <td style="border: 1px solid #ccc; padding: 6px;">{{ type.name }}</td>
+      <td style="border: 1px solid #ccc; padding: 6px;">
+        <input
+          type="number"
+          [(ngModel)]="type.order"
+          (change)="updateSponsorTypeOrder(type.id, type.order)"
+          style="width: 100%; border: none;" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 style="margin-top: 3rem; margin-bottom: 1.5rem; text-align: center; font-size: 1.5rem;">Sponsors</h2>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+  <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center;">
+    <input [(ngModel)]="newSponsor.name" placeholder="Sponsor Name" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 200px;" />
+    <select [(ngModel)]="newSponsor.typeId" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 200px;">
+  <option *ngFor="let type of sponsorTypes" [value]="type.id">
+    {{ type.name }}
+  </option>
+</select>
+<input [(ngModel)]="newSponsor.url" placeholder="Sponsor Url" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 200px;" />
+    <input type="file" (change)="onSponsorLogoSelected($event)" style="padding: 4px;" />
+    <button class="btn" (click)="addSponsor()">Add Sponsor</button>
+  </div>
+</div>
+
+<table style="
+  width: 100%;
+  max-width: 800px;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  border: 1px solid #ccc;
+  margin-left: auto;
+  margin-right: auto;
+">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Type</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Logo</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Url</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let sponsor of sponsors">
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ sponsor.name }}</td>
+      <td *ngIf="sponsorTypes.length > 0">{{ getSponsorTypeName(sponsor.typeId) }}</td>
+        <td *ngIf="sponsorTypes.length === 0">Loading...</td>
+      <td style="border: 1px solid #ccc; padding: 8px; background-color: #888888;">
+        <img [src]="sponsor.logoUrl" alt="Logo" style="height: 40px;" />
+      </td>
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ sponsor.url }}</td>
+      <td style="border: 1px solid #ccc; padding: 8px;">
+        <button class="btn btn-delete" (click)="firebase.deleteSponsor(sponsor.id)">🗑 Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 style="margin-top: 3rem; text-align: center;">Application Users</h3>
+<div style="text-align: center; margin-bottom: 1rem;">
+  <button (click)="openAddUserModal()">➕ Add New User</button>
+</div>
+
+<table style="width: 100%; max-width: 800px; border-collapse: collapse; margin: 0 auto;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #ccc; padding: 8px;">Email</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">First Name</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Last Name</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Role</th>
+      <th style="border: 1px solid #ccc; padding: 8px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of authUsers">
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ user.email }}</td>
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ user.first_name }}</td>
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ user.last_name }}</td>
+      <td style="border: 1px solid #ccc; padding: 8px;">{{ user.role }}</td>
+      <td style="border: 1px solid #ccc; padding: 8px;">
+        <button (click)="deleteUser(user.id)">🗑 Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Add User Modal -->
+<div class="modal" *ngIf="showAddModal">
+  <div class="modal-content">
+    <h3>Add New User</h3>
+    <form (ngSubmit)="addUser()">
+      <input [(ngModel)]="newUser.email" name="email" placeholder="Email" required />
+      <input [(ngModel)]="newUser.password" name="password" type="password" placeholder="Password" required />
+      <input [(ngModel)]="newUser.first_name" name="firstName" placeholder="First Name" required />
+      <input [(ngModel)]="newUser.last_name" name="lastName" placeholder="Last Name" required />
+      <select [(ngModel)]="newUser.role" name="role">
+        <option value="editor">Editor</option>
+        <option value="admin">Admin</option>
+      </select>
+      <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+        <button type="submit">Add</button>
+        <button type="button" (click)="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- RSVP Section -->
+  <h2 style="margin-top: 1rem; text-align: center;">RSVP Settings</h2>
+  <div style="max-width: 500px; margin: 1rem auto; display: flex; flex-direction: column; gap: 1rem;">
+    <label>
+      RSVP Due Date:
+      <input [(ngModel)]="RSVP_due_date" placeholder="e.g. 9.10.2025" style="padding: 6px; border-radius: 4px; border: 1px solid #ccc; width: 100%;" />
+    </label>
+    <label style="display: flex; align-items: center; gap: 0.5rem;">
+      <input type="checkbox" [(ngModel)]="RSVP_enabled" />
+      RSVP Enabled
+    </label>
+    <label>
+  RSVP Text (Bosnian):
+  <textarea [(ngModel)]="RSVP_text_bos" rows="5" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
+</label>
+
+<label style="margin-top: 1rem;">
+  RSVP Text (English):
+  <textarea [(ngModel)]="RSVP_text_eng" rows="5" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
+</label>
+    <button (click)="saveRSVPSettings()">Save RSVP Settings</button>
+  </div>
+
+
+
+
+
+<p>yes</p>
+
+</div>

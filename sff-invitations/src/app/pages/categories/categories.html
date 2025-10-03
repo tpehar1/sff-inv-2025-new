@@ -1,0 +1,131 @@
+<app-header></app-header>
+
+<style>
+  .categories-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+
+  .add-category-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .add-category-row input {
+    padding: 6px 10px;
+    font-size: 14px;
+    min-width: 240px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .btn {
+    padding: 6px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn:hover {
+    background-color: #0056b3;
+  }
+
+  .btn-delete {
+    background-color: #dc3545;
+  }
+
+  .btn-delete:hover {
+    background-color: #a51c2e;
+  }
+
+  .scrollable-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    width: 100%;
+    max-width: 800px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f4f4f4;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  td input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+    background: transparent;
+  }
+
+  .color-preview {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+    border: 1px solid #ccc;
+  }
+</style>
+
+<div class="categories-container">
+  <!-- ➕ Add Category -->
+  <div class="add-category-row">
+    <input [(ngModel)]="newCategoryId" placeholder="Custom Category ID (optional)"
+         style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; min-width: 240px;" />
+    <input [(ngModel)]="newCategoryName" placeholder="New category name" />
+    <input type="color" [(ngModel)]="newCategoryColor" title="Pick a color" style="width: 42px; height: 38px; border: 1px solid #ccc; border-radius: 4px; background: white; padding: 0;" />
+    <button class="btn" (click)="addCategory()">Add</button>
+  </div>
+
+  <!-- 📋 Scrollable Table Wrapper -->
+  <div class="scrollable-table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Category ID</th>
+          <th>Category Name</th>
+          <th>Color</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories">
+          <td>{{ category.id }}</td>
+          <td>
+            <input [(ngModel)]="category.name" (change)="updateCategory(category)" />
+          </td>
+          <td>
+            <input type="color" [(ngModel)]="category.color" (change)="updateCategory(category)" style="width: 100%; border: none; background: transparent; height: 32px;" />
+          </td>
+          <td>
+            <button class="btn btn-delete" (click)="deleteCategory(category.id)">🗑 Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
